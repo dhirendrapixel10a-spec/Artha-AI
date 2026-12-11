@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARTHA – THE LIFE SAVER | Structural Health &amp; Vibration Monitoring</title>
+  <style>
+    :root {
+      --bg: #060e17;
+      --bg-grad: radial-gradient(circle at 15% 15%, rgba(0, 200, 230, 0.12), transparent 40%), radial-gradient(circle at 85% 85%, rgba(0, 149, 182, 0.10), transparent 45%);
+      --panel: rgba(13, 27, 42, 0.90);
+      --panel-solid: #0d1b2a;
+      --panel-2: #13283e;
+      --text: #eef6ff;
+      --muted: #8ea9c4;
+      --accent: #00c8e6;
+      --accent-2: #0095b6;
+      --border: rgba(255, 255, 255, 0.11);
+      --danger: #ff4d6d;
+      --ok: #18c98b;
+      --warn: #f59e0b;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    body.light-mode {
+      --bg: #eef4fa;
+      --bg-grad: radial-gradient(circle at 15% 15%, rgba(0, 200, 230, 0.08), transparent 40%);
+      --panel: rgba(255, 255, 255, 0.95);
+      --panel-solid: #ffffff;
+      --panel-2: #e7f0f8;
+      --text: #0d2235;
+      --muted: #4b6782;
+      --border: rgba(13, 34, 53, 0.13);
+      --shadow: 0 10px 25px rgba(13, 34, 53, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image: var(--bg-grad);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 22px;
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #03121a;
+      font-weight: 900;
+      padding: 9px 12px;
+      border-radius: 11px;
+      letter-spacing: 0.05em;
+      box-shadow: 0 4px 14px rgba(0, 200, 230, 0.3);
+    }
+
+    .brand h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .brand p {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button, select, input, textarea {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    button:hover:not(:disabled), select:hover {
+      border-color: var(--accent);
+    }
+
+    input, textarea {
+      cursor: text;
+      width: 100%;
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #03121a;
+      font-weight: 700;
+      border: none;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    button.primary:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    button.active-tab {
+      background: var(--accent);
+      color: #03121a;
+      font-weight: 700;
+      border-color: var(--accent);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      min-height: calc(100vh - 68px);
+    }
+
+    aside {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 11px 13px;
+      border-radius: 10px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #03121a;
+      font-weight: 700;
+    }
+
+    .sidebar-box {
+      margin-top: auto;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    main {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px;
+    }
+
+    .metric-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .metric-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .metric-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(24, 201, 139, 0.16);
+      color: var(--ok);
+    }
+
+    .pill.warn {
+      background: rgba(245, 158, 11, 0.18);
+      color: var(--warn);
+    }
+
+    .pill.alert {
+      background: rgba(255, 77, 109, 0.2);
+      color: var(--danger);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    canvas {
+      width: 100%;
+      height: 170px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      display: block;
+    }
+
+    .floor-stack {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .floor-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.82rem;
+    }
+
+    .floor-meter {
+      height: 8px;
+      width: 110px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .floor-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      background: var(--panel-2);
+      border-radius: 9px;
+      margin-bottom: 8px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .checklist-item input {
+      width: auto;
+      cursor: pointer;
+    }
+
+    .chat-box {
+      max-height: 290px;
+      overflow-y: auto;
+      background: var(--panel-2);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .msg {
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      line-height: 1.48;
+      white-space: pre-wrap;
+    }
+
+    .msg.user {
+      background: rgba(0, 200, 230, 0.16);
+      align-self: flex-end;
+    }
+
+    .msg.ai {
+      background: var(--panel-solid);
+      border: 1px solid var(--border);
+      align-self: flex-start;
+    }
+
+    .quick-prompts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      font-size: 0.76rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--panel-2);
+    }
+
+    pre {
+      background: var(--panel-2);
+      padding: 12px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.8rem;
+      line-height: 1.45;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.84rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 15, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: var(--panel-solid);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 860px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      aside {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="badge">ARTHA</div>
+      <div>
+        <h1>ARTHA – THE LIFE SAVER</h1>
+        <p>Real-Time Structural Health &amp; Seismic Vibration Intelligence</p>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="themeToggle" type="button">Light Mode</button>
+      <select id="colorSelect" aria-label="20 Color Accent Switcher">
+        <option value="#00c8e6|#0095b6">01. Electric Cyan</option>
+        <option value="#18c98b|#0f9d6e">02. Emerald Shield</option>
+        <option value="#f59e0b|#d97706">03. Amber Seismic</option>
+        <option value="#8b5cf6|#6d28d9">04. Violet Core</option>
+        <option value="#38bdf8|#0284c7">05. Sky Pulse</option>
+        <option value="#ec4899|#be185d">06. Rose Signal</option>
+        <option value="#ef4444|#b91c1c">07. Crimson Alert</option>
+        <option value="#10b981|#047857">08. Jade Telemetry</option>
+        <option value="#eab308|#a16207">09. Solar Gold</option>
+        <option value="#6366f1|#4338ca">10. Indigo Matrix</option>
+        <option value="#14b8a6|#0f766e">11. Teal Horizon</option>
+        <option value="#f97316|#c2410c">12. Blaze Magma</option>
+        <option value="#a855f7|#7e22ce">13. Orchid Wave</option>
+        <option value="#22c55e|#15803d">14. Neon Lime</option>
+        <option value="#06b6d4|#0e7490">15. Ocean Aqua</option>
+        <option value="#e11d48|#9f1239">16. Ruby Beacon</option>
+        <option value="#3b82f6|#1d4ed8">17. Cobalt Grid</option>
+        <option value="#84cc16|#4d7c0f">18. Volt Moss</option>
+        <option value="#d946ef|#a21caf">19. Fuchsia Laser</option>
+        <option value="#f43f5e|#be123c">20. Coral Guard</option>
+      </select>
+      <button id="modeLive" class="active-tab" type="button">Live Hardware</button>
+      <button id="modeDemo" type="button">Simulated Demo</button>
+      <button id="shockBtn" class="primary" type="button">Simulate Shock</button>
+      <button id="adminLockBtn" type="button">Admin Lock: Locked</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside>
+      <button class="nav-btn active" data-view="dashboard" type="button">Control Dashboard</button>
+      <button class="nav-btn" data-view="reports" type="button">Before/After &amp; Reports</button>
+      <button class="nav-btn" data-view="safety" type="button">Safety &amp; Emergency Drill</button>
+      <button class="nav-btn" data-view="stakeholders" type="button">Buildings &amp; Stakeholders</button>
+      <button class="nav-btn" data-view="backend" type="button">AI &amp; Escalation Settings</button>
+      <button class="nav-btn" data-view="firmware" type="button">ESP32 Firmware &amp; Wiring</button>
+      <button class="nav-btn" data-view="ai" type="button">QUAKE AI Assistant</button>
+
+      <div class="sidebar-box">
+        <strong style="color: var(--text); display: block; margin-bottom: 4px;">Active Node</strong>
+        <span id="sidebarBuilding">ARTHA Structural Block A</span><br />
+        Sensors: Dual MPU6050 + VL53 ToF<br />
+        AI Proxy: Server-Protected
+      </div>
+    </aside>
+
+    <main>
+      <section id="view-dashboard" class="view">
+        <div class="grid-4">
+          <div class="card">
+            <div class="metric-label">Peak Ground Acceleration</div>
+            <div id="pgaVal" class="metric-value">0.04 g</div>
+            <div class="metric-sub">Dual MPU6050 Differential</div>
+            <div style="margin-top: 8px;"><span id="pgaBadge" class="pill">Baseline Stable</span></div>
+          </div>
+          <div class="card">
+            <div class="metric-label">VL53 ToF Crack Drift</div>
+            <div id="tofVal" class="metric-value">0.12 mm</div>
+            <div class="metric-sub">Joint Expansion Laser</div>
+            <div style="margin-top: 8px;"><span id="tofBadge" class="pill">Within Tolerance</span></div>
+          </div>
+          <div class="card">
+            <div class="metric-label">Structural Health Index</div>
+            <div id="shiVal" class="metric-value">97.4%</div>
+            <div class="metric-sub">Composite Integrity Score</div>
+            <div style="margin-top: 8px;"><span id="shiBadge" class="pill">Operational</span></div>
+          </div>
+          <div class="card">
+            <div class="metric-label">Estimated Intensity</div>
+            <div id="mmiVal" class="metric-value">MMI II</div>
+            <div class="metric-sub" id="mmiDesc">Micro-ambient vibration</div>
+            <div style="margin-top: 8px;"><span id="sirenBadge" class="pill">Alert Siren Standby</span></div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 14px;">
+          <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <div>
+                <h2 style="font-size: 0.98rem;">Live Dual-Axis Seismograph Waveform</h2>
+                <p style="font-size: 0.78rem; color: var(--muted);">Base Sensor (0x68) vs. Upper Slab Sensor (0x69)</p>
+              </div>
+              <button id="toggleWaveBtn" type="button">Pause Wave</button>
+            </div>
+            <canvas id="waveCanvas" width="540" height="170"></canvas>
+          </div>
+
+          <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <div>
+                <h2 style="font-size: 0.98rem;">Building Floor-by-Floor Drift Stress</h2>
+                <p style="font-size: 0.78rem; color: var(--muted);">Interactive structural load distribution</p>
+              </div>
+              <button id="testSirenBtn" type="button">Test Audio Alert</button>
+            </div>
+            <div class="floor-stack">
+              <div class="floor-bar">
+                <span>Foundation (0x68)</span>
+                <div class="floor-meter"><div id="f0Bar" class="floor-fill" style="width: 12%;"></div></div>
+                <span id="f0Txt">0.03 g</span>
+              </div>
+              <div class="floor-bar">
+                <span>Mid-Column Joint (VL53)</span>
+                <div class="floor-meter"><div id="f1Bar" class="floor-fill" style="width: 18%;"></div></div>
+                <span id="f1Txt">0.12 mm</span>
+              </div>
+              <div class="floor-bar">
+                <span>Upper Roof Slab (0x69)</span>
+                <div class="floor-meter"><div id="f2Bar" class="floor-fill" style="width: 15%;"></div></div>
+                <span id="f2Txt">0.04 g</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 14px;">
+          <div class="card">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
+              <h2 style="font-size: 0.98rem;">Telemetry &amp; Escalation Watchdog</h2>
+              <div style="display: flex; gap: 8px;">
+                <button id="ackAlertBtn" type="button">Acknowledge Alert</button>
+                <button id="resetBaselineBtn" type="button">Reset Baseline</button>
+              </div>
+            </div>
+            <p id="statusText" style="color: var(--muted); font-size: 0.88rem;">
+              Ready. Toggle Simulated Demo for continuous live telemetry or click Simulate Shock to test structural response and escalation timers.
+            </p>
+            <p id="escalationStatus" style="color: var(--muted); font-size: 0.82rem; margin-top: 8px;">
+              Escalation watchdog: Idle (no unacknowledged crack/shock alert active).
+            </p>
+          </div>
+
+          <div class="card">
+            <h2 style="font-size: 0.98rem; margin-bottom: 8px;">Quick QUAKE AI Structural Check</h2>
+            <p style="color: var(--muted); font-size: 0.82rem; margin-bottom: 10px;">
+              Ask QUAKE AI to interpret current vibration and crack readings right from the dashboard.
+            </p>
+            <div style="display: flex; gap: 8px;">
+              <input id="dashAiInput" type="text" placeholder="e.g., Is 1.03 mm ToF crack drift safe?" />
+              <button id="dashAiBtn" class="primary" type="button">Ask AI</button>
+            </div>
+            <p id="dashAiReply" style="color: var(--text); font-size: 0.83rem; margin-top: 10px; background: var(--panel-2); padding: 10px; border-radius: 9px;">
+              QUAKE AI standing by with live telemetry context.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-reports" class="view hidden">
+        <div class="card">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+            <h2 style="font-size: 1rem;">Before / After &amp; Rapid Vibration Reports</h2>
+            <button id="exportReportBtn" class="primary" type="button">Download CSV Report</button>
+          </div>
+          <p id="reportSummary" style="color: var(--muted); font-size: 0.88rem; margin-bottom: 12px;">
+            Click Simulate Shock in the top bar to capture before-and-after structural snapshots.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Before PGA</th>
+                <th>After PGA</th>
+                <th>ToF Crack Delta</th>
+                <th>Post-Event SHI</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="reportTableBody">
+              <tr>
+                <td>Baseline</td>
+                <td>0.04 g</td>
+                <td>0.04 g</td>
+                <td>0.12 mm</td>
+                <td>97.4%</td>
+                <td>Nominal</td>
+              </tr>
+            </tbody>
+          </table>
+          <pre id="reportLog" style="margin-top: 12px;">Session initialized: waiting for vibration events...</pre>
+        </div>
+      </section>
+
+      <section id="view-safety" class="view hidden">
+        <div class="grid-2">
+          <div class="card">
+            <h2 style="font-size: 1rem; margin-bottom: 8px;">Interactive Post-Shock Resident Checklist</h2>
+            <p style="color: var(--muted); font-size: 0.84rem; margin-bottom: 12px;">
+              Use this guided safety checklist immediately after any seismic or structural vibration alert.
+            </p>
+            <label class="checklist-item"><input type="checkbox" /> 1. Drop, Cover, and Hold On until shaking stops completely.</label>
+            <label class="checklist-item"><input type="checkbox" /> 2. Check load-bearing columns and beams for new diagonal cracks.</label>
+            <label class="checklist-item"><input type="checkbox" /> 3. Shut off main gas/electrical breakers if sparks or smell occur.</label>
+            <label class="checklist-item"><input type="checkbox" /> 4. Evacuate via stairs (never elevators) if SHI drops below 80%.</label>
+            <label class="checklist-item"><input type="checkbox" /> 5. Tap Acknowledge Alert on dashboard once building is cleared.</label>
+          </div>
+
+          <div class="card">
+            <h2 style="font-size: 1rem; margin-bottom: 8px;">Custom Seismic Shock Lab</h2>
+            <p style="color: var(--muted); font-size: 0.84rem; margin-bottom: 12px;">
+              Test how the building responds to custom vibration and crack displacement levels.
+            </p>
+            <div class="field">
+              <label>Simulated Peak Acceleration (g): <strong id="customGLabel">0.28 g</strong></label>
+              <input id="customGSlider" type="range" min="0.05" max="0.90" step="0.01" value="0.28" />
+            </div>
+            <div class="field">
+              <label>Simulated Crack Expansion (mm): <strong id="customTofLabel">0.85 mm</strong></label>
+              <input id="customTofSlider" type="range" min="0.10" max="3.50" step="0.05" value="0.85" />
+            </div>
+            <button id="runCustomShockBtn" class="primary" type="button">Trigger Custom Shock Test</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-stakeholders" class="view hidden">
+        <div class="card">
+          <h2 style="font-size: 1rem; margin-bottom: 10px;">Buildings &amp; Stakeholders</h2>
+          <p style="color: var(--muted); font-size: 0.85rem; margin-bottom: 14px;">
+            Creator email and stakeholder contact details remain shielded from public visitors. Unlock Admin Mode to edit protected escalation roles.
+          </p>
+          <div class="grid-2">
+            <div class="field">
+              <label>Monitored Structure</label>
+              <input id="buildingName" type="text" value="ARTHA Structural Block A" />
+            </div>
+            <div class="field">
+              <label>Zone / Floor Node</label>
+              <input id="buildingZone" type="text" value="Core Column C4 • Ground-to-Roof Span" />
+            </div>
+            <div class="field">
+              <label>Primary Stakeholder Role</label>
+              <input id="stakeholderRole" type="text" value="Structural Safety Officer (Protected)" disabled />
+            </div>
+            <div class="field">
+              <label>Secondary Escalation Authority</label>
+              <input id="authorityRole" type="text" value="Disaster Response Control Room (Protected)" disabled />
+            </div>
+          </div>
+          <button id="saveBuildingBtn" class="primary" type="button">Save Building Info</button>
+        </div>
+      </section>
+
+      <section id="view-backend" class="view hidden">
+        <div class="card">
+          <h2 style="font-size: 1rem; margin-bottom: 8px;">Single Gemini API Key &amp; Escalation Configuration</h2>
+          <p id="backendNotice" style="color: var(--muted); font-size: 0.85rem; margin-bottom: 14px;">
+            Admin Lock is active. Unlock Admin Mode in the top bar to adjust your single Gemini API proxy or escalation timeout.
+          </p>
+          <div class="grid-2">
+            <div class="field">
+              <label>Single Gemini API Key Mode (Cloudflare Secret)</label>
+              <input id="geminiKeyStatus" type="text" value="GEMINI_API_KEY (Stored Securely on Cloudflare Server)" disabled />
+            </div>
+            <div class="field">
+              <label>Optional Session Override Key (Admin Only)</label>
+              <input id="sessionApiKey" type="password" placeholder="Leave blank to use Cloudflare GEMINI_API_KEY secret" disabled />
+            </div>
+            <div class="field">
+              <label>Backend QUAKE AI Endpoint</label>
+              <input id="aiEndpoint" type="text" value="/api/quake" disabled />
+            </div>
+            <div class="field">
+              <label>Unanswered Alert Escalation Timeout (Seconds)</label>
+              <input id="escTimeout" type="number" value="25" disabled />
+            </div>
+          </div>
+          <button id="saveBackendBtn" class="primary" type="button" disabled>Save Settings</button>
+        </div>
+      </section>
+
+      <section id="view-firmware" class="view hidden">
+        <div class="card">
+          <h2 style="font-size: 1rem; margin-bottom: 10px;">ESP32 Firmware &amp; Dual-Sensor I2C Wiring</h2>
+          <pre>// ESP32 DevKit V1 I2C Bus Wiring:
+// SDA -> GPIO 21 | SCL -> GPIO 22 | 3V3 &amp; GND common rail
+// MPU6050 #1 (AD0 -> GND): Address 0x68 (Base / Foundation Reference)
+// MPU6050 #2 (AD0 -> 3V3): Address 0x69 (Upper Beam / Slab Differential)
+// VL53L0X / VL53L1X ToF: Address 0x29 (0-10 cm structural joint / crack gap)
+
+#include &lt;Wire.h&gt;
+void setup() {
+  Wire.begin(21, 22);
+  Serial.begin(115200);
+  // Stream differential acceleration + ToF delta to dashboard / cloud endpoint
+}</pre>
+        </div>
+      </section>
+
+      <section id="view-ai" class="view hidden">
+        <div class="card">
+          <h2 style="font-size: 1rem; margin-bottom: 10px;">QUAKE AI Structural Assistant</h2>
+          <div class="quick-prompts">
+            <button class="chip" type="button" data-q="Analyze the current PGA, ToF crack drift, and SHI status.">Analyze Current Telemetry</button>
+            <button class="chip" type="button" data-q="What ToF crack drift threshold requires immediate building evacuation?">Crack Evacuation Thresholds</button>
+            <button class="chip" type="button" data-q="How do dual MPU6050 sensors at 0x68 and 0x69 detect inter-story drift?">Dual MPU6050 Drift Logic</button>
+          </div>
+          <div id="chatBox" class="chat-box">
+            <div class="msg ai">QUAKE AI ready. Powered by your single server-side GEMINI_API_KEY. Ask about current vibration levels, crack drift, or post-shock inspection steps.</div>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <input id="chatInput" type="text" placeholder="Ask QUAKE AI about structural telemetry..." />
+            <button id="sendChatBtn" class="primary" type="button">Send</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="pinModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 style="font-size: 1rem; margin-bottom: 6px;">Unlock Admin Mode</h3>
+      <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 12px;">
+        Enter the Admin Lock password to edit backend API settings and escalation controls.
+      </p>
+      <div class="field">
+        <label>Admin Password</label>
+        <input id="pinInput" type="password" placeholder="Enter password..." />
+      </div>
+      <p id="pinError" style="color: var(--danger); font-size: 0.8rem; margin-bottom: 10px;" class="hidden">
+        Incorrect password. Public visitor lock remains active.
+      </p>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button id="cancelPinBtn" type="button">Cancel</button>
+        <button id="confirmPinBtn" class="primary" type="button">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PASSWORD = "atharva";
+    let adminUnlocked = false;
+    let demoMode = false;
+    let waveRunning = true;
+    let eventCount = 0;
+    let escalationTimer = null;
+    let unacknowledgedAlert = false;
+    let currentAmplitude = 4;
+    let demoInterval = null;
+    const reportRows = [
+      ["Baseline", "0.04 g", "0.04 g", "0.12 mm", "97.4%", "Nominal"]
+    ];
+
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("light-mode");
+      themeToggle.textContent = document.body.classList.contains("light-mode") ? "Dark Mode" : "Light Mode";
+    });
+
+    const colorSelect = document.getElementById("colorSelect");
+    colorSelect.addEventListener("change", () => {
+      const [a1, a2] = colorSelect.value.split("|");
+      document.documentElement.style.setProperty("--accent", a1);
+      document.documentElement.style.setProperty("--accent-2", a2);
+    });
+
+    const modeLive = document.getElementById("modeLive");
+    const modeDemo = document.getElementById("modeDemo");
+    modeLive.addEventListener("click", () => {
+      demoMode = false;
+      if (demoInterval) clearInterval(demoInterval);
+      modeLive.classList.add("active-tab");
+      modeDemo.classList.remove("active-tab");
+      document.getElementById("statusText").textContent = "Live Hardware mode active: awaiting ESP32 telemetry stream.";
+    });
+
+    modeDemo.addEventListener("click", () => {
+      demoMode = true;
+      modeDemo.classList.add("active-tab");
+      modeLive.classList.remove("active-tab");
+      document.getElementById("statusText").textContent = "Simulated Demo mode active: streaming live synthetic sensor micro-tremors.";
+      if (demoInterval) clearInterval(demoInterval);
+      demoInterval = setInterval(() => {
+        if (!demoMode || unacknowledgedAlert) return;
+        const g = (0.03 + Math.random() * 0.05).toFixed(2);
+        const tof = (0.11 + Math.random() * 0.04).toFixed(2);
+        document.getElementById("pgaVal").textContent = g + " g";
+        document.getElementById("tofVal").textContent = tof + " mm";
+        document.getElementById("f0Txt").textContent = (parseFloat(g) * 0.8).toFixed(2) + " g";
+        document.getElementById("f2Txt").textContent = g + " g";
+        document.getElementById("f1Txt").textContent = tof + " mm";
+        currentAmplitude = 5 + parseFloat(g) * 45;
+      }, 1800);
+    });
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.view;
+        document.querySelectorAll(".view").forEach((v) => v.classList.add("hidden"));
+        document.getElementById("view-" + target).classList.remove("hidden");
+      });
+    });
+
+    const adminLockBtn = document.getElementById("adminLockBtn");
+    const pinModal = document.getElementById("pinModal");
+    const pinInput = document.getElementById("pinInput");
+    const pinError = document.getElementById("pinError");
+    const backendInputs = ["sessionApiKey", "aiEndpoint", "escTimeout", "saveBackendBtn", "stakeholderRole", "authorityRole"];
+
+    function setAdminState(unlocked) {
+      adminUnlocked = unlocked;
+      adminLockBtn.textContent = unlocked ? "Admin Lock: Unlocked" : "Admin Lock: Locked";
+      backendInputs.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = !unlocked;
+      });
+      document.getElementById("backendNotice").textContent = unlocked
+        ? "Admin Mode unlocked: you can configure your single Gemini API key settings and escalation timeout."
+        : "Admin Lock is active. Unlock Admin Mode in the top bar to adjust your single Gemini API proxy or escalation timeout.";
+    }
+
+    adminLockBtn.addEventListener("click", () => {
+      if (adminUnlocked) {
+        setAdminState(false);
+        return;
+      }
+      pinError.classList.add("hidden");
+      pinInput.value = "";
+      pinModal.classList.remove("hidden");
+      pinInput.focus();
+    });
+
+    document.getElementById("cancelPinBtn").addEventListener("click", () => {
+      pinModal.classList.add("hidden");
+    });
+
+    function verifyAdminPassword() {
+      if (pinInput.value.trim() === ADMIN_PASSWORD) {
+        pinModal.classList.add("hidden");
+        setAdminState(true);
+      } else {
+        pinError.classList.remove("hidden");
+      }
+    }
+
+    document.getElementById("confirmPinBtn").addEventListener("click", verifyAdminPassword);
+    pinInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") verifyAdminPassword();
+    });
+
+    function playAlertBeep() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(740, ctx.currentTime);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.22);
+      } catch (_) {}
+    }
+
+    document.getElementById("testSirenBtn").addEventListener("click", () => {
+      playAlertBeep();
+      document.getElementById("sirenBadge").textContent = "Audio Test OK";
+    });
+
+    function startEscalationWatchdog(eventId, peakG, tofDelta) {
+      if (escalationTimer) clearTimeout(escalationTimer);
+      unacknowledgedAlert = true;
+      const timeoutSec = Math.max(5, parseInt(document.getElementById("escTimeout").value, 10) || 25);
+      document.getElementById("escalationStatus").textContent =
+        "Escalation watchdog armed for Shock #" + eventId + ": awaiting acknowledgement within " + timeoutSec + "s.";
+
+      escalationTimer = setTimeout(() => {
+        if (unacknowledgedAlert) {
+          document.getElementById("escalationStatus").textContent =
+            "ESCALATED: Shock #" + eventId + " (PGA " + peakG + " g, ToF +" + tofDelta + " mm) unacknowledged after " + timeoutSec + "s. Official dispatch triggered.";
+        }
+      }, timeoutSec * 1000);
+    }
+
+    function applyShockEvent(peakGStr, tofDeltaStr, sourceLabel) {
+      eventCount += 1;
+      const peakG = parseFloat(peakGStr).toFixed(2);
+      const tofDelta = parseFloat(tofDeltaStr).toFixed(2);
+      const shi = Math.max(62, (97.4 - eventCount * 2.3 - parseFloat(tofDelta) * 2.1)).toFixed(1);
+      const isSevere = parseFloat(peakG) >= 0.35 || parseFloat(tofDelta) >= 1.1;
+
+      document.getElementById("pgaVal").textContent = peakG + " g";
+      document.getElementById("tofVal").textContent = tofDelta + " mm";
+      document.getElementById("shiVal").textContent = shi + "%";
+      document.getElementById("mmiVal").textContent = isSevere ? "MMI VI" : "MMI IV";
+      document.getElementById("mmiDesc").textContent = isSevere ? "Strong structural shaking" : "Moderate felt vibration";
+
+      document.getElementById("pgaBadge").className = isSevere ? "pill alert" : "pill warn";
+      document.getElementById("pgaBadge").textContent = isSevere ? "High Seismic Shock" : "Elevated Vibration";
+      document.getElementById("tofBadge").className = parseFloat(tofDelta) >= 1.0 ? "pill alert" : "pill warn";
+      document.getElementById("tofBadge").textContent = parseFloat(tofDelta) >= 1.0 ? "Crack Expansion Detected" : "Micro-Shift Logged";
+      document.getElementById("shiBadge").className = parseFloat(shi) < 85 ? "pill alert" : "pill warn";
+      document.getElementById("shiBadge").textContent = parseFloat(shi) < 85 ? "Inspection Required" : "Monitor Closely";
+      document.getElementById("sirenBadge").className = isSevere ? "pill alert" : "pill warn";
+      document.getElementById("sirenBadge").textContent = isSevere ? "Siren Active" : "Advisory Alert";
+
+      const baseG = (parseFloat(peakG) * 0.78).toFixed(2);
+      document.getElementById("f0Txt").textContent = baseG + " g";
+      document.getElementById("f1Txt").textContent = tofDelta + " mm";
+      document.getElementById("f2Txt").textContent = peakG + " g";
+      document.getElementById("f0Bar").style.width = Math.min(100, parseFloat(baseG) * 140) + "%";
+      document.getElementById("f1Bar").style.width = Math.min(100, parseFloat(tofDelta) * 45) + "%";
+      document.getElementById("f2Bar").style.width = Math.min(100, parseFloat(peakG) * 160) + "%";
+
+      currentAmplitude = Math.min(68, 14 + parseFloat(peakG) * 95);
+      playAlertBeep();
+
+      document.getElementById("statusText").textContent =
+        "Shock #" + eventCount + " (" + sourceLabel + "): Peak " + peakG + " g, ToF delta +" + tofDelta + " mm.";
+      document.getElementById("reportSummary").textContent =
+        "Latest event #" + eventCount + ": Baseline 0.04 g -> Peak " + peakG + " g | ToF Delta +" + tofDelta + " mm | Post-event SHI " + shi + "%.";
+
+      const statusLabel = isSevere ? "Critical Alert" : "Warning";
+      reportRows.push(["Shock #" + eventCount, "0.04 g", peakG + " g", "+" + tofDelta + " mm", shi + "%", statusLabel]);
+
+      const tbody = document.getElementById("reportTableBody");
+      const tr = document.createElement("tr");
+      tr.innerHTML =
+        "<td>Shock #" + eventCount + "</td>" +
+        "<td>0.04 g</td>" +
+        "<td>" + peakG + " g</td>" +
+        "<td>+" + tofDelta + " mm</td>" +
+        "<td>" + shi + "%</td>" +
+        "<td>" + statusLabel + "</td>";
+      tbody.appendChild(tr);
+
+      const log = document.getElementById("reportLog");
+      log.textContent += "\n[" + new Date().toLocaleTimeString() + "] Shock #" + eventCount + ": Before=0.04g, After=" + peakG + "g, ToF=+" + tofDelta + "mm, SHI=" + shi + "%";
+
+      startEscalationWatchdog(eventCount, peakG, tofDelta);
+    }
+
+    document.getElementById("shockBtn").addEventListener("click", () => {
+      const peakG = (0.18 + Math.random() * 0.42).toFixed(2);
+      const tofDelta = (0.45 + Math.random() * 1.35).toFixed(2);
+      applyShockEvent(peakG, tofDelta, demoMode ? "Simulated Demo" : "Quick Shock Test");
+    });
+
+    const customGSlider = document.getElementById("customGSlider");
+    const customTofSlider = document.getElementById("customTofSlider");
+    customGSlider.addEventListener("input", () => {
+      document.getElementById("customGLabel").textContent = parseFloat(customGSlider.value).toFixed(2) + " g";
+    });
+    customTofSlider.addEventListener("input", () => {
+      document.getElementById("customTofLabel").textContent = parseFloat(customTofSlider.value).toFixed(2) + " mm";
+    });
+    document.getElementById("runCustomShockBtn").addEventListener("click", () => {
+      applyShockEvent(customGSlider.value, customTofSlider.value, "Custom Lab Test");
+    });
+
+    document.getElementById("ackAlertBtn").addEventListener("click", () => {
+      unacknowledgedAlert = false;
+      if (escalationTimer) clearTimeout(escalationTimer);
+      document.getElementById("sirenBadge").className = "pill";
+      document.getElementById("sirenBadge").textContent = "Acknowledged";
+      document.getElementById("escalationStatus").textContent =
+        "Escalation watchdog: Alert acknowledged by on-site operator. Auto-escalation paused.";
+    });
+
+    document.getElementById("resetBaselineBtn").addEventListener("click", () => {
+      unacknowledgedAlert = false;
+      if (escalationTimer) clearTimeout(escalationTimer);
+      currentAmplitude = 4;
+      document.getElementById("pgaVal").textContent = "0.04 g";
+      document.getElementById("tofVal").textContent = "0.12 mm";
+      document.getElementById("shiVal").textContent = "97.4%";
+      document.getElementById("mmiVal").textContent = "MMI II";
+      document.getElementById("mmiDesc").textContent = "Micro-ambient vibration";
+      document.getElementById("pgaBadge").className = "pill";
+      document.getElementById("pgaBadge").textContent = "Baseline Stable";
+      document.getElementById("tofBadge").className = "pill";
+      document.getElementById("tofBadge").textContent = "Within Tolerance";
+      document.getElementById("shiBadge").className = "pill";
+      document.getElementById("shiBadge").textContent = "Operational";
+      document.getElementById("sirenBadge").className = "pill";
+      document.getElementById("sirenBadge").textContent = "Alert Siren Standby";
+      document.getElementById("f0Txt").textContent = "0.03 g";
+      document.getElementById("f1Txt").textContent = "0.12 mm";
+      document.getElementById("f2Txt").textContent = "0.04 g";
+      document.getElementById("f0Bar").style.width = "12%";
+      document.getElementById("f1Bar").style.width = "18%";
+      document.getElementById("f2Bar").style.width = "15%";
+      document.getElementById("statusText").textContent = "Telemetry reset to baseline reference.";
+      document.getElementById("escalationStatus").textContent = "Escalation watchdog: Idle.";
+    });
+
+    document.getElementById("saveBuildingBtn").addEventListener("click", () => {
+      const bName = document.getElementById("buildingName").value.trim() || "ARTHA Structural Block A";
+      const bZone = document.getElementById("buildingZone").value.trim() || "Core Column C4";
+      document.getElementById("sidebarBuilding").textContent = bName;
+      document.getElementById("statusText").textContent = "Active structure updated to " + bName + " (" + bZone + ").";
+    });
+
+    document.getElementById("saveBackendBtn").addEventListener("click", () => {
+      document.getElementById("backendNotice").textContent =
+        "Single Gemini API configuration saved for this session. Keep GEMINI_API_KEY stored as a Cloudflare secret in production.";
+    });
+
+    document.getElementById("exportReportBtn").addEventListener("click", () => {
+      const csv = reportRows.map((r) => r.join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "artha-vibration-report.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    async function queryQuakeAi(promptText, onReply) {
+      const endpoint = document.getElementById("aiEndpoint").value.trim() || "/api/quake";
+      const sessionKey = document.getElementById("sessionApiKey").value.trim();
+      const telemetryContext = {
+        pga: document.getElementById("pgaVal").textContent,
+        tofDelta: document.getElementById("tofVal").textContent,
+        shi: document.getElementById("shiVal").textContent,
+        building: document.getElementById("buildingName").value
+      };
+
+      try {
+        if (sessionKey) {
+          const directRes = await fetch(
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" +
+              encodeURIComponent(sessionKey),
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [
+                  {
+                    role: "user",
+                    parts: [
+                      {
+                        text:
+                          "You are QUAKE AI inside ARTHA - THE LIFE SAVER. Current telemetry: PGA " +
+                          telemetryContext.pga +
+                          ", ToF " +
+                          telemetryContext.tofDelta +
+                          ", SHI " +
+                          telemetryContext.shi +
+                          ". Question: " +
+                          promptText
+                      }
+                    ]
+                  }
+                ]
+              })
+            }
+          );
+          const directData = await directRes.json();
+          const directReply = directData?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (directReply) {
+            onReply(directReply);
+            return;
+          }
+        }
+
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt: promptText, telemetry: telemetryContext })
+        });
+        if (!res.ok) throw new Error("Proxy unavailable");
+        const data = await res.json();
+        onReply(data.reply || "Response received from QUAKE AI.");
+      } catch (_) {
+        onReply(
+          "Telemetry Assessment (PGA " +
+            telemetryContext.pga +
+            ", ToF Drift " +
+            telemetryContext.tofDelta +
+            ", SHI " +
+            telemetryContext.shi +
+            "): If ToF joint drift exceeds 1.00 mm or SHI drops below 85%, inspect load-bearing joints immediately. On Cloudflare Pages, add your single GEMINI_API_KEY in Settings -> Variables and Secrets for full AI responses."
+        );
+      }
+    }
+
+    document.getElementById("dashAiBtn").addEventListener("click", () => {
+      const input = document.getElementById("dashAiInput");
+      const q = input.value.trim();
+      if (!q) return;
+      document.getElementById("dashAiReply").textContent = "Analyzing live telemetry...";
+      queryQuakeAi(q, (reply) => {
+        document.getElementById("dashAiReply").textContent = reply;
+      });
+    });
+
+    async function askQuakeAiChat() {
+      const input = document.getElementById("chatInput");
+      const chatBox = document.getElementById("chatBox");
+      const prompt = input.value.trim();
+      if (!prompt) return;
+      input.value = "";
+
+      const userDiv = document.createElement("div");
+      userDiv.className = "msg user";
+      userDiv.textContent = prompt;
+      chatBox.appendChild(userDiv);
+
+      const aiDiv = document.createElement("div");
+      aiDiv.className = "msg ai";
+      aiDiv.textContent = "Analyzing telemetry context...";
+      chatBox.appendChild(aiDiv);
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      queryQuakeAi(prompt, (reply) => {
+        aiDiv.textContent = reply;
+        chatBox.scrollTop = chatBox.scrollHeight;
+      });
+    }
+
+    document.getElementById("sendChatBtn").addEventListener("click", askQuakeAiChat);
+    document.getElementById("chatInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") askQuakeAiChat();
+    });
+
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.getElementById("chatInput").value = chip.dataset.q;
+        askQuakeAiChat();
+      });
+    });
+
+    const canvas = document.getElementById("waveCanvas");
+    const ctx = canvas.getContext("2d");
+    let phase = 0;
+
+    document.getElementById("toggleWaveBtn").addEventListener("click", (e) => {
+      waveRunning = !waveRunning;
+      e.target.textContent = waveRunning ? "Pause Wave" : "Resume Wave";
+    });
+
+    function drawWaveform() {
+      if (waveRunning) {
+        phase += 0.14;
+        currentAmplitude = Math.max(4, currentAmplitude * 0.992);
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        ctx.strokeStyle = "rgba(148, 176, 201, 0.15)";
+        ctx.lineWidth = 1;
+        for (let y = 25; y < h; y += 35) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+
+        const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#00c8e6";
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (let x = 0; x < w; x++) {
+          const y =
+            h / 2 +
+            Math.sin(x * 0.045 + phase) * currentAmplitude * 0.65 +
+            Math.cos(x * 0.11 - phase * 1.6) * currentAmplitude * 0.35;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      requestAnimationFrame(drawWaveform);
+    }
+    drawWaveform();
+  </script>
+</body>
+</html>
